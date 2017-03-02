@@ -27,7 +27,7 @@ A Job consists of a set of Tasks whose interdependency can be specified as a Dir
 ### Pariticipants/Services
 
 ##### TCS
-TCS is a micro-service that performs Job orchestration. It orchestrates a Job execution across multiple TaskExecutor services. TCS communicates with Task executor Services over RabbitMQ.
+TCS is a microservice that performs Job orchestration. It orchestrates a Job execution across multiple TaskExecutor services. TCS communicates with Task executor Services over RabbitMQ.
 
 ##### JobSubmitter
 JobSubmitter is a TCSClient that initiates a Job execution.
@@ -39,7 +39,7 @@ TaskExecutor is a TCSClient that is a participant in the Job execution. It is re
 A service that subscribes to various Job notifications, such as: JobComplete, JobFailed, JobRolledBack.
 
 ##### TCS Controller
-TCS-Controller is a micro-service that provides REST APIs to query various Job specification and execution information.
+TCS-Controller is a microservice that provides REST APIs to query various Job specification and execution information.
 
 ## Life of a Job
 
@@ -107,3 +107,12 @@ TCS sends TaskRetry message to TaskExecutor, to retry task execution, if the tas
 TaskExecutor sends TaskInProgress message to TCS, as a heartbeat mechanism to indicate that the Task execution is still in progress, and that TCS should not send a TaskRetry notification.
 
 ![](https://github.com/orchestration-svc/tcs/blob/master/images/job_execution.jpg)
+
+## TCS Architecture
+
+TCS is a microservice, that communicates with TaskExecutors over RabbitMQ.
+
+It uses MySQL to store Job specifications and Job runtime information, such as JobInstance, TaskInstance.
+
+TCS supports 4 different deployment modes:
+[TCS Deployment modes](https://github.com/orchestration-svc/tcs/wiki/TCS-Deployment-Modes)
