@@ -71,7 +71,7 @@ TCS provides mechanism to roll back a Failed Job instance. Only Tasks that have 
 Tasks are rolled back in the reverse order, by flipping the DAG.
 
 ### TCS protocol messages
-**StartJob**
+**BeginJob**
 JobSubmitter -> TCS
 
 **BeginTask**
@@ -93,4 +93,4 @@ TCS -> JobStatusListener
 TCS -> TaskExecutor
 
 **TaskInProgress**
-TaskExecutor ==>> TCS
+TaskExecutor -> TCS
