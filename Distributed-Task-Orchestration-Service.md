@@ -38,7 +38,7 @@ TaskExecutor is a TCSClient that is a participant in the Job execution. It is re
 ##### JobNotification Listener
 A service that subscribes to various Job notifications, such as: JobComplete, JobFailed, JobRolledBack.
 
-##### TCS REST Controller
+##### TCS Controller
 TCS-Controller is a micro-service that provides REST APIs to query various Job specification and execution information.
 
 ## Life of a Job
@@ -79,28 +79,31 @@ TCS provides mechanism to roll back a Failed Job instance. Only Tasks that have 
 Tasks are rolled back in the reverse order, by flipping the DAG.
 
 ### TCS protocol messages
-**BeginJob**
-JobSubmitter -> TCS
+##### BeginJob
+JobSubmitter sends BeginJob message to TCS to begin a Job instance.
 
-**BeginTask**
-TCS -> TaskExecutor
+##### BeginTask
+TCS sends BeginTask message to the TaskExecutor, when the Task's predecessors are done.
 
-**TaskComplete**
-TaskExecutor -> TCS
+##### TaskComplete
+TaskExecutor sends TaskComplete message to TCS, upon task completion.
 
-**TaskFailed**
-TaskExecutor -> TCS
+##### TaskFailed
+TaskExecutor sends TaskFailed message to TCS, when task execution fails.
 
-**JobComplete** 
-TCS -> JobStatusListener
+##### JobComplete
+TCS sends JobComplete message to JobStatusListener, when Job execution completes successfully.
 
-**JobFailed**
-TCS -> JobStatusListener
+##### JobFailed
+TCS sends JobFailed message to JobStatusListener, when Job execution fails.
 
-**TaskRetry**
-TCS -> TaskExecutor
+##### JobRolledBack
+TCS sends JobRolledBack message to JobStatusListener, when Job rollback completes.
 
-**TaskInProgress**
-TaskExecutor -> TCS
+##### TaskRetry
+TCS sends TaskRetry message to TaskExecutor, to retry task execution, if the task did not complete before timeout.
+
+##### TaskInProgress
+TaskExecutor sends TaskInProgress message to TCS, as a heartbeat mechanism to indicate that the Task execution is still in progress, and that TCS should not send a TaskRetry notification.
 
 ![](https://github.com/orchestration-svc/tcs/blob/master/images/job_execution.jpg)
