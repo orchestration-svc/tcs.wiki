@@ -125,3 +125,16 @@ TCS is designed to run as a multi-node cluster. It has two clustered deployment 
 MULTI_INSTANCE is the default deployment mode.
 
 TCS uses Apache ZooKeeper to store cluster-metadata. It uses [Apache Helix](http://helix.apache.org/) for cluster state coordination.
+
+TCS implements the concept of partitions, in order to provide scale-out, fault-tolerance and load-balancing capability. 
+
+### Partitions
+
+A Partition (also known as a Shard) is a mechanism to ensure that a Job instance is only processed by one and only one TCS node.
+
+A Partition can be thought of as a swim-lane. When a Job instance is submitted for execution, it is placed into one of the partitions. The Job instance is associated with this partition during the lifetime of its execution.
+
+The concept of swim-lane ensures that, a Job instance is processed by only one TCS node, at any given time.
+
+In a multi-node TCS cluster, a partition is exclusively owned by only one TCS node at any point of time. This node is responsible for processing DAGs for all running Jobs in the partition.
+
