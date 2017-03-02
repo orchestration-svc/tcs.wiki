@@ -1,6 +1,6 @@
 ### TCS Build
 
-    git clone git@gitlab.cisco.com:tejdas/apic-tcs.git
+    git clone https://github.com/orchestration-svc/tcs.git
     mvn clean install
 
 This creates a tar/zip with all the required jars that's needed to run TCS service:
