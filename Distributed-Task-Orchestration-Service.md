@@ -13,8 +13,10 @@ A Job is a Directed Acyclic Graph of Tasks.
 A Task is a unit of execution. It is part of a Job. A task is ready for execution, when all its predecessor tasks have completed execution.
 
 ##### JobSpec and TaskSpec
-
 A JobSpec (Job specification) is a blue-print for a Job. A TaskSpec (Task specification) is a blue-print for a Task. A JobSpec contains a set of TaskSpecs, and the dependency association between the Tasks, in the form of a DAG.
+
+##### JobInstance
+An instantiation of a JobSpec.
 
 ##### TCS
 TCS is a micro-service that performs Job orchestration. It orchestrates a Job execution across multiple TaskExecutor services. TCS communicates with Task executor Services over RabbitMQ.
@@ -53,3 +55,34 @@ As a Task becomes complete, TCS dispatches its successor tasks for execution, if
 When all Tasks are complete, TCS marks the Job instance as complete.
 
 When one or more Task(s) fail, TCS marks the Job instance as failed.
+
+### Roll of TaskExecutor
+The interaction between TCS and TaskExecutor services are asynchronous and message-driven. All the TCS needs to know is the TaskExecutionURI to dispatch the task.
+
+When a Task is ready for execution, the TaskExecutor receives a **BeginTask** notification from TCS. Once it successfully completes the Task, it sends a **TaskCompletion** notification back to TCS. If the Task fails, it sends a **TaskFailed** notification back to TCS.
+
+### Task Retry
+If a Task is not complete within a certain configurable period, then TCS dispatches a **TaskRetry** notification to the TaskExecutor.
+
+The TaskExecutor Service can periodically send a **TaskInProgress** heartbeat message, to let TCS know that the Task execution is still in progress. This prevents Task retry from happening.
+
+### Rollback of a Job
+TCS provides mechanism to roll back a Failed Job instance. Only Tasks that have succeeded before, are rolled back.
+Tasks are rolled back in the reverse order, by flipping the DAG.
+
+### TCS protocol messages
+**StartJob**        JobSubmitter ==>> TCS
+
+**BeginTask**       TCS ==>> TaskExecutor
+
+**TaskComplete**    TaskExecutor ==>> TCS
+
+**TaskFailed**      TaskExecutor ==>> TCS
+
+**JobComplete**     TCS ==>> JobStatusListener
+
+**JobFailed**       TCS ==>> JobStatusListener
+
+**TaskRetry**       TCS ==>> TaskExecutor
+
+**TaskInProgress**  TaskExecutor ==>> TCS
