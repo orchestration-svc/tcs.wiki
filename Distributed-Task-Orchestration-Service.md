@@ -18,6 +18,14 @@ A JobSpec (Job specification) is a blue-print for a Job. A TaskSpec (Task specif
 ##### JobInstance
 An instantiation of a JobSpec.
 
+##### Task Execution Endpoint
+A RabbitMQ endpoint that the TaskExecutors bind to, in order to receive Task messages from TCS. The Task Execution endpoint URI is specified in the Task specification.
+
+##### DAG
+A Job consists of a set of Tasks whose interdependency can be specified as a Directed Acyclic Graph, or DAG. As TCS orchestrates a Job execution, it traverses the DAG, and dispatches the Tasks to the respective TaskExecutor services for execution. A Task is dispatched for execution, when all its predecessor Tasks have completed execution.
+
+### Pariticipants/Services
+
 ##### TCS
 TCS is a micro-service that performs Job orchestration. It orchestrates a Job execution across multiple TaskExecutor services. TCS communicates with Task executor Services over RabbitMQ.
 
@@ -27,11 +35,11 @@ JobSubmitter is a TCSClient that initiates a Job execution.
 ##### TaskExecutor
 TaskExecutor is a TCSClient that is a participant in the Job execution. It is responsible for executing one or more tasks. It is possible for the same service to act as both JobSubmitter and TaskExecutor.
 
-##### Task Execution Endpoint
-A RabbitMQ endpoint that the TaskExecutors bind to, in order to receive Task messages from TCS. The Task Execution endpoint URI is specified in the Task specification.
+##### JobNotification Listener
+A service that subscribes to various Job notifications, such as: JobComplete, JobFailed, JobRolledBack.
 
-##### DAG
-A Job consists of a set of Tasks whose interdependency can be specified as a Directed Acyclic Graph, or DAG. As TCS orchestrates a Job execution, it traverses the DAG, and dispatches the Tasks to the respective TaskExecutor services for execution. A Task is dispatched for execution, when all its predecessor Tasks have completed execution.
+##### TCS REST Controller
+TCS-Controller is a micro-service that provides REST APIs to query various Job specification and execution information.
 
 ## Life of a Job
 
