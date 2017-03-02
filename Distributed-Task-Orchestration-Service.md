@@ -42,7 +42,7 @@ A JobSpec consists of a Job name, and a DAG of TaskSpecs.
 Each TaskSpec consists of a Task name, and a Task execution endpoint URI, in the form of rmq://exchange/routingKey
 An TaskExecutor Service that intends to execute a Task, subscribes to the Task execution URI.
 
-Put diagram here
+![](https://github.com/orchestration-svc/tcs/blob/master/images/job_dag.jpg)
 
 ### Running a Job
 A JobSubmitter Service submits an instance of Job for execution to TCS.
@@ -94,3 +94,5 @@ TCS -> TaskExecutor
 
 **TaskInProgress**
 TaskExecutor -> TCS
+
+![](https://github.com/orchestration-svc/tcs/blob/master/images/job_execution.jpg)
