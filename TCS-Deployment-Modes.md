@@ -52,7 +52,7 @@ Since this deployment mode uses an in-memory embedded-DB, all the job and task s
 
 ### Configure Deployment Mode
 
-### conf/config.json
+#### conf/config.json
 
 Set tcsDeploymentMode in config.json
 
