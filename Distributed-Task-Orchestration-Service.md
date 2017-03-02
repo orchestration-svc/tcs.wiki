@@ -1,1 +1,1 @@
-![](images/tcs.jpg)
+[[images/tcs.jpg]]
