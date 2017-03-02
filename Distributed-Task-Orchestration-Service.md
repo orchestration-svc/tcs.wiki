@@ -120,4 +120,6 @@ It uses MySQL to store Job specifications and Job runtime information, such as J
 
 TCS is designed to run as a multi-node cluster. It has two clustered deployment modes: MULTI_INSTANCE, and ACTIVE_STANDBY.
 
+MULTI_INSTANCE is the default deployment mode.
+
 TCS uses Apache ZooKeeper to store cluster-metadata. It uses [Apache Helix](http://helix.apache.org/) for cluster state coordination.
