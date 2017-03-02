@@ -54,7 +54,7 @@ Since this deployment mode uses an in-memory embedded-DB, all the job and task s
 
 #### conf/config.json
 
-Set tcsDeploymentMode in config.json
+Set **tcsDeploymentMode** in config.json
 
     {
         "tcsDeploymentMode" : "MULTI_INSTANCE",
