@@ -116,6 +116,8 @@ It uses MySQL to store Job specifications and Job runtime information, such as J
 
 [TCS Deployment modes](https://github.com/orchestration-svc/tcs/wiki/TCS-Deployment-Modes)
 
+![](https://github.com/orchestration-svc/tcs/blob/master/images/tcs_arch.jpg)
+
 ### TCS Cluster
 
 TCS is designed to run as a multi-node cluster. It has two clustered deployment modes: MULTI_INSTANCE, and ACTIVE_STANDBY.
