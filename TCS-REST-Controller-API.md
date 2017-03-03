@@ -35,3 +35,8 @@
 
 ##### Get all task instances count
     http://<ControllerIP>:8080/tcs/tasks/count
+
+#### TCS Cluster
+
+##### Get cluster information
+    http://<ControllerIP>:8080/tcs/clusterinfo
