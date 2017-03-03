@@ -142,7 +142,7 @@ In a cluster deployment, there is usually a large number of TCS partitions and a
 
 Helix controller (embedded with TCS runtime) ensures that the partitions are uniformly distributed among the running TCS nodes.
 
-Partitions are automatically rebalanced whenever a TCS node joins the cluster, or leaves the cluster.
+Partitions are automatically rebalanced whenever there is a change in cluster members, i.e, when a TCS node joins the cluster, or leaves the cluster.
 
 The number of partitions can also be dynamically increased, by running a script (link TBA)
 
@@ -151,4 +151,6 @@ A partition is never without a owner. Which means that, a partition is always as
 ![](https://github.com/orchestration-svc/tcs/blob/master/images/tcs_paritions.jpg)
 
 #### JobInstance placement in a partition
+
+A Job instance is placed in a partition that has the least number of running Jobs associated. Once a Job is placed in a partition, it is always associated with that partition. During a partition-rebalancing (as a result of cluster paritipants change)
 
