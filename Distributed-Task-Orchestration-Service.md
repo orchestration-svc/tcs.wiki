@@ -152,5 +152,12 @@ A partition is never without a owner. Which means that, a partition is always as
 
 #### JobInstance placement in a partition
 
-A Job instance is placed in a partition that has the least number of running Jobs associated. Once a Job is placed in a partition, it is always associated with that partition. During a partition-rebalancing (as a result of cluster paritipants change)
+As of now, a Job instance is placed in a partition that is randomly chosen. However, in future, we intend to select a partition that has the least number of running Jobs associated. Once a Job is placed in a partition, it is always associated with that partition. During a partition-rebalancing (as a result of cluster participants change), a partition could move from one node to another node. Thus all the Job DAG processing also moves from one partition to another partition.
+
+#### How Partitions work
+
+As mentioned before, partitions could be thought of as swim-lanes. A partition is associated with a set of in-bound RabbitMQ queues. All the inbound messages to TCS (from TaskExecutors) are published with a partition-specific routing key; thus the messages land in inbound RabbitMQ queues associated with the partition.
+
+![](https://github.com/orchestration-svc/tcs/blob/master/images/tcs_partitions_rmq.jpg)
+
 
