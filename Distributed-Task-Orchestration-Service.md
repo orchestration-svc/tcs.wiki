@@ -64,7 +64,7 @@ When all Tasks are complete, TCS marks the Job instance as complete.
 
 When one or more Task(s) fail, TCS marks the Job instance as failed.
 
-### Roll of TaskExecutor
+### Role of TaskExecutor
 The interaction between TCS and TaskExecutor services are asynchronous and message-driven. All the TCS needs to know is the TaskExecutionURI to dispatch the task.
 
 When a Task is ready for execution, the TaskExecutor receives a **BeginTask** notification from TCS. Once it successfully completes the Task, it sends a **TaskCompletion** notification back to TCS. If the Task fails, it sends a **TaskFailed** notification back to TCS.
@@ -148,7 +148,7 @@ The number of partitions can also be dynamically increased, by running a script 
 
 A partition is never without a owner. Which means that, a partition is always assigned to one of the running TCS nodes.
 
-![](https://github.com/orchestration-svc/tcs/blob/master/images/tcs_partitions.jpg)
+![](https://github.com/orchestration-svc/tcs/blob/master/images/tcs_paritions.jpg)
 
 #### JobInstance placement in a partition
 
