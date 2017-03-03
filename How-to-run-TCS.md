@@ -7,7 +7,7 @@ Download the code from GitHub, build the code using maven
 
 This creates a tar/zip with all the required jars that's needed to run TCS service:
 
-    tcs-1.0-SNAPSHOT-bin.tar.gz
+    tcs-1.0-bin.tar.gz
 
 
 ### Pre-requisites
