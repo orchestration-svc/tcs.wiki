@@ -134,7 +134,21 @@ A Partition (also known as a Shard) is a mechanism to ensure that a Job instance
 
 A Partition can be thought of as a swim-lane. When a Job instance is submitted for execution, it is placed into one of the partitions. The Job instance is associated with this partition during the lifetime of its execution.
 
-The concept of swim-lane ensures that, a Job instance is processed by only one TCS node, at any given time.
-
 In a multi-node TCS cluster, a partition is exclusively owned by only one TCS node at any point of time. This node is responsible for processing DAGs for all running Jobs in the partition.
+
+#### Partitions placement in TCS Nodes
+
+In a cluster deployment, there is usually a large number of TCS partitions and a small (variable) number of TCS nodes.
+
+Helix controller (embedded with TCS runtime) ensures that the partitions are uniformly distributed among the running TCS nodes.
+
+Partitions are automatically rebalanced whenever a TCS node joins the cluster, or leaves the cluster.
+
+The number of partitions can also be dynamically increased, by running a script (link TBA)
+
+A partition is never without a owner. Which means that, a partition is always assigned to one of the running TCS nodes.
+
+![](https://github.com/orchestration-svc/tcs/blob/master/images/tcs_partitions.jpg)
+
+#### JobInstance placement in a partition
 
