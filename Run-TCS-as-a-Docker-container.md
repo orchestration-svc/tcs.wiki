@@ -5,7 +5,7 @@
 
 This creates a tar/zip with all the required jars that's needed to run TCS service:
 
-    tcs-1.0-SNAPSHOT-bin.tar.gz
+    tcs-1.0-bin.tar.gz
 
 ### Docker Build
 
@@ -13,7 +13,7 @@ Use the Dockerfile under root directory, and the tar.gz from the above step, and
 
     mkdir /tmp-docker
 
-    cp ./tcs/target/tcs-1.0-SNAPSHOT-bin.tar.gz /tmp-docker
+    cp ./tcs/target/tcs-1.0-bin.tar.gz /tmp-docker
     cp ./tcs/Dockerfile /tmp-docker
 
     cd /tmp-docker
