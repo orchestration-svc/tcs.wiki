@@ -158,6 +158,18 @@ As of now, a Job instance is placed in a partition that is randomly chosen. Howe
 
 As mentioned before, partitions could be thought of as swim-lanes. A partition is associated with a set of in-bound RabbitMQ queues. All the inbound messages to TCS (from TaskExecutors) are published with a partition-specific routing key; thus the messages land in inbound RabbitMQ queues associated with the partition.
 
+This concept of swim-lanes ensures that, all the job-specific protocol messages are routed to the partition that owns the running job instances.
+
 ![](https://github.com/orchestration-svc/tcs/blob/master/images/tcs_partitions_rmq.jpg)
 
+### TCS Active-Standby Deployment
 
+In this deployment, only one TCS node is active, and owns all the partitions. All the remaining nodes are in standby mode. When the active node dies, one of the standby nodes is promoted to become active, and takes ownership of all the partitions.
+
+### TCS Standalone Deployment
+
+Only one instance of TCS can be run in this mode. Since there is no clustering, it does not require ZooKeeper.
+
+### TCS Lightweight Deployment
+
+This deployment mode is only for testing purposes. It runs with an in-memory DB (H2 Embedded DB), and therefore does not need MySQL.
