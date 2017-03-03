@@ -1,17 +1,17 @@
 ### REST API
 
-#### Get JobSpecs
+#### JobSpecs
 
 ##### Get all JobSpecs
     http://<ControllerIP>:8080/tcs/jobspecs
 
-##### Get aa JobSpec by name
+##### Get a JobSpec by name
     http://<ControllerIP>:8080/tcs/jobspec/<jobName>
 
 ##### Get JobSpecs count
     http://<ControllerIP>:8080/tcs/jobspec/count
 
-#### Get Job Instances
+#### Job Instances
 
 ##### Get all Jobs
     http://<ControllerIP>:8080/tcs/jobs
@@ -25,7 +25,7 @@
 ##### Get Job instances count
     http://<ControllerIP>:8080/tcs/jobs/count
 
-#### Get Task Instances
+#### Task Instances
 
 ##### Get all tasks for a Job instance
     http://<ControllerIP>:8080/tcs/tasks/<jobInstanceId>
