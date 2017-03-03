@@ -5,7 +5,7 @@
 
 This creates a tar/zip with all the required jars that's needed to run TCS service:
 
-    task-coordinator-controller-1.0-SNAPSHOT-bin.tar.gz
+    tcs-controller-1.0-SNAPSHOT-bin.tar.gz
 
 ### Docker Build
 
@@ -13,8 +13,8 @@ Use the Dockerfile under root directory, and the tar.gz from the above step, and
 
     mkdir /tmp-docker
 
-    cp ./task-coordinator-controller/target/task-coordinator-controller-1.0-SNAPSHOT-bin.tar.gz /tmp-docker
-    cp ./task-coordinator-controller/Dockerfile /tmp-docker
+    cp ./tcs-controller/target/tcs-controller-1.0-SNAPSHOT-bin.tar.gz /tmp-docker
+    cp ./tcs-controller/Dockerfile /tmp-docker
 
     cd /tmp-docker
     docker build -t tcs-rest-svc .
