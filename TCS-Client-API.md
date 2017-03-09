@@ -13,13 +13,13 @@
      */
     final JobSpec job = TCSClientFactory.createJobSpec("demojob");
 
-    // create task t1, with parent as null
+    // create task t1, with predecessor as null
     job.addTask("t1", "rmq://broker/exchange/rkey-t1", null);
 
-    // create task t2, with parent as t1
+    // create task t2, with predecessor as t1
     job.addTask("t2", "rmq://broker/exchange/rkey-t2", Collections.singleton("t1"));
 
-    // create task t3, with parent as t2
+    // create task t3, with predecessor as t2
     job.addTask("t3", "rmq://broker/exchange/rkey-t3", Collections.singleton("t2"));
 
     tcsClient.registerJob(job);
@@ -31,14 +31,14 @@
      */
     final JobSpec job = TCSClientFactory.createJobSpec("demojob");
 
-    // create task t1, with parent as null
+    // create task t1, with predecessor as null
     job.addTask("t1", "rmq://broker/exchange/rkey-t1", null);
 
-    // create tasks t2 and t3 with parent as t1
+    // create tasks t2 and t3 with predecessor as t1
     job.addTask("t2", "rmq://broker/exchange/rkey-t2", Collections.singleton("t1"));
     job.addTask("t3", "rmq://broker/exchange/rkey-t3", Collections.singleton("t1"));
 
-    // create task t4, with parents as t2 and t3
+    // create task t4, with predecessors as t2 and t3
     job.addTask("t4", "rmq://broker/exchange/rkey-t4", new HashSet<String>(Arrays.asList("t2", "t3")));
 
     tcsClient.registerJob(job);
@@ -72,6 +72,22 @@ A TCS client must implement TCSCallback interface, in order to execute a Task.
         public void startTask(TCSTaskContext taskContext, byte[] taskInput, ParentTaskOutput parentTasksOutput, Map<String, String> jobContext);
     }
 
+#### Implement TCSCallback and start listening on TaskExecutionTarget endpoints
+
+    Map<String, TCSCallback> taskCallbackHandlers = new HashMap<>();
+
+    // Prepare to execute Task t1 and t2
+    TCSCallback t1Callback = new TaskCallbackImpl();
+    taskCallbackHandlers.put("t1", t1Callback);
+
+    TCSCallback t2Callback = new TaskCallbackImpl();
+    taskCallbackHandlers.put("t2", t2Callback);
+
+    // Register TCSCallback handlers
+    tcsClient.prepareToExecute("demojob", taskCallbackHandlers);
+
+### Prepare a TCS client for submitting Job
+
 #### Implement TCSJobHandler Interface
 
 A TCS client must implement TCSJobHandler interface, in order to get notified of Job completion.
@@ -93,22 +109,13 @@ A TCS client must implement TCSJobHandler interface, in order to get notified of
         public void jobFailed(String jobId);
     }
 
-#### Implement TCSCallback and start listening on TaskExecutionTarget endpoints
-
-    Map<String, TCSCallback> taskCallbackHandlers = new HashMap<>();
-
-    // Prepare to execute Task t1 and t2
-    TCSCallback t1Callback = new TaskCallbackImpl();
-    taskCallbackHandlers.put("t1", t1Callback);
-
-    TCSCallback t2Callback = new TaskCallbackImpl();
-    taskCallbackHandlers.put("t2", t2Callback);
+#### Register JobHandler to listen for Job notifications
 
     // Prepare to handle Job notifications
     TCSJobHandler jobHandler = new TCSJobHandlerImpl();
 
     // Register TCSCallback handlers with TCSClient
-    tcsClient.prepareToExecute("demojob", jobHandler, taskCallbackHandlers);
+    tcsClient.registerJobListener("demojob", jobHandler);
 
 ### Execute a Job
 
