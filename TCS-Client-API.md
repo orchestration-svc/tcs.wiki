@@ -62,8 +62,8 @@
 A TCS client must implement TCSCallback interface, in order to execute a Task.
 
     /**
-     * A TCS client must implement this interface to receive BeginTask related
-     * notifications from TCS.
+     * A TCS Task executor must implement this interface to receive BeginTask
+     * notification from TCS.
      */
     public interface TCSCallback {
         /**
