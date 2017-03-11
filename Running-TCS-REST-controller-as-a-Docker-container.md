@@ -3,10 +3,6 @@
     git clone https://github.com/orchestration-svc/tcs.git
     mvn clean install
 
-This creates a tar/zip with all the required jars that's needed to run TCS service:
-
-    tcs-controller-1.0-bin.tar.gz
-
 ### Docker Build
 
 Use the Dockerfile under root directory, and the tar.gz from the above step, and run the following:
@@ -19,9 +15,7 @@ Use the Dockerfile under root directory, and the tar.gz from the above step, and
     cd /tmp-docker
     docker build -t tcs-rest-svc .
 
-### Run TCS REST Controller Service as Docker container
-
-#### Environment variables
+### Environment variables
 
 Edit *tcs_controller_docker_params.list* and provide the configuration.
 
@@ -31,10 +25,6 @@ Edit *tcs_controller_docker_params.list* and provide the configuration.
     # MySQL IP address
     MYSQL_IP=172.17.0.4
   
-#### Run in foreground
-
-    docker run -i -t --rm --name tcs-controller -p 8080:8080 --env-file tcs_controller_docker_params.list tcs-rest-svc
-
-#### Run in background
+#### Run
 
     docker run -d --name tcs-controller -dp 8080:8080 --env-file tcs_controller_docker_params.list tcs-rest-svc
