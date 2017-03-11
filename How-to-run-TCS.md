@@ -16,6 +16,7 @@ This creates a tar/zip with all the required jars that's needed to run TCS servi
 * RabbitMQ
 * MySQL
 
+[Check out how to run the pre-requisite infra services in Docker](https://github.com/orchestration-svc/tcs/wiki/Running-infra-services-in-Docker)
 
 After running the above services, export the following environment variables.
 
