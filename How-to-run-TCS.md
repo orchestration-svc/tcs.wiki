@@ -5,11 +5,6 @@ Download the code from GitHub, build the code using maven
     git clone https://github.com/orchestration-svc/tcs.git
     mvn clean install
 
-This creates a tar/zip with all the required jars that's needed to run TCS service:
-
-    tcs-1.0-bin.tar.gz
-
-
 ### Pre-requisites
 
 * ZooKeeper
@@ -33,6 +28,7 @@ Perform TCS configuration, such as RMQ queues/exchanges, MySQL database/tables, 
 
 *Need to have mysql command in the PATH*
 
+    tar -xvf tcs-1.0-bin.tar.gz
     bin/configure_tcs.sh
 
 ### Run TCS
