@@ -7,10 +7,6 @@ Download the code from GitHub, build the code using maven
     cd tcs-controller/
     mvn clean install
 
-This creates a tar/zip with all the required jars that's needed to run TCS REST controller service:
-
-    tcs-controller-1.0-bin.tar.gz
-
 ### Run
 
     tar -xvf tcs-controller-1.0-bin.tar.gz
