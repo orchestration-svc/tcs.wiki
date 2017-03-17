@@ -43,7 +43,7 @@ Optionally, the above two steps can be combined as follows:
 
     CONFIG_TCS=true bin/runtcs_wrapper.sh <TCS instance name>
 
-## Configure and run TCS Controller
+## Configure and run TCS REST service
 
     tar -xvf tcs-controller-1.0-bin.tar.gz
 
